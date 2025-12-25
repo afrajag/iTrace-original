@@ -1,0 +1,338 @@
+#include "colors.iti"
+
+world { background_color <1.00,1.00,1.00> }
+
+/* Light: Omni_2 */
+light
+{
+  position <6179.2559,-670.4716,275.7012>
+  color <0.24,0.24,0.24>
+  no_shadow
+}
+
+/* Light: Omni_1 */
+light
+{
+  position <3483.1311,575.8692,1393.2068>
+  color <0.29,0.29,0.29>
+  no_shadow
+}
+
+/* Camera: Camera01 */
+camera
+{
+  position <5162.6631,-276.8423,269.5805>
+  look_at <5035.4912,-24.5420,270.2286>
+  up <0,0,1>
+  fov 59.35
+  aspect -1.333
+}
+
+/* Spotlight: Spot_Up_1 */
+light spot
+{
+  position <5005.9624,-63.9849,272.9702>
+color <0.55,0.55,0.55>
+    look_at <5012.1523,-63.9849,326.5228>
+    aperture 44.25
+    falloff 84.38
+}
+
+/* Spotlight: Spot_Up_2 */
+light spot
+{
+  position <5005.9624,-178.4280,272.9702>
+color <0.55,0.55,0.55>
+    look_at <5012.1523,-178.4280,326.5228>
+    aperture 44.38
+    falloff 84.38
+}
+
+/* Spotlight: Spot_Up_4 */
+light spot
+{
+  position <5174.9399,-178.4280,270.7061>
+color <0.55,0.55,0.55>
+    look_at <5169.2979,-178.4280,324.2586>
+    aperture 44.25
+    falloff 84.38
+}
+
+/* Spotlight: Spot_Up_3 */
+light spot
+{
+  position <5174.9399,-64.0323,270.7061>
+color <0.55,0.55,0.55>
+    look_at <5169.2979,-64.0323,324.2586>
+    aperture 44.38
+    falloff 84.38
+}
+
+/* Spotlight: rosewindow */
+light spot
+{
+  position <5069.5239,2683.1162,2676.2214>
+color <0.93,0.93,0.93>
+    look_at <5092.1128,-89.6632,232.9956>
+    aperture 0.50
+    falloff 0.75
+}
+
+#define SMOKE = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.03
+        roughness 1.000
+        metallic
+        ior 1.1
+        solid
+    }
+    pattern { color <0.986,0.986,0.986,0.880> }
+}
+
+#define COLOR116 = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 1.00
+        roughness 0.029
+        ior 1.1
+        solid
+    }
+    pattern { color <1.000,0.838,0.300,0.300> }
+    /* Bump map: GRAVEL1.CEL, Strength: 0.12 */
+}
+
+#define COLOR130 = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 1.00
+        roughness 0.029
+        ior 1.1
+        solid
+    }
+    pattern { color <0.437,1.000,0.995,0.300> }
+    /* Bump map: GRAVEL1.CEL, Strength: 0.12 */
+}
+
+#define COLOR07 = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 1.00
+        roughness 0.029
+        ior 1.1
+        solid
+    }
+    pattern { color <1.000,0.660,0.300,0.300> }
+    /* Bump map: GRAVEL1.CEL, Strength: 0.12 */
+}
+
+#define COLOR10 = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 1.00
+        roughness 0.029
+        ior 1.1
+        solid
+    }
+    pattern { color <0.572,1.000,0.517,0.300> }
+    /* Bump map: GRAVEL1.CEL, Strength: 0.12 */
+}
+
+#define COLOR04 = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 1.00
+        roughness 0.029
+        ior 1.1
+        solid
+    }
+    pattern { color <0.300,0.819,1.000,0.300> }
+    /* Bump map: GRAVEL1.CEL, Strength: 0.12 */
+}
+
+#define COLOR06 = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 1.00
+        roughness 0.029
+        ior 1.1
+        solid
+    }
+    pattern { color <1.000,0.467,1.000,0.300> }
+    /* Bump map: GRAVEL1.CEL, Strength: 0.12 */
+}
+
+#define COLOR05 = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.77
+        roughness 0.043
+        ior 1.1
+        solid
+    }
+    pattern { color <0.300,0.503,1.000,0.300> }
+    /* Bump map: GRAVEL1.CEL, Strength: 0.12 */
+}
+
+#define COLOR03 = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 1.00
+        roughness 0.030
+        ior 1.1
+        solid
+    }
+    pattern { color <0.300,1.000,0.791,0.300> }
+    /* Bump map: GRAVEL1.CEL, Strength: 0.12 */
+}
+
+#define COLOR01 = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 1.00
+        roughness 0.030
+        ior 1.1
+        solid
+    }
+    pattern { color <1.000,0.300,0.300,0.300> }
+    /* Bump map: GRAVEL1.CEL, Strength: 0.12 */
+}
+
+#define STAINEDGLASS = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.05
+        roughness 0.714
+        ior 1.1
+        solid
+    }
+    pattern { color <0.652,0.638,0.704,0.400> }
+    /* Image map: ROSEWNDW.TIF, Strength: 1.00 */
+}
+
+#define STONE_EDGE = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.12
+        roughness 0.286
+        metallic
+    }
+    pattern { color <0.420,0.396,0.506> }
+    /* Image map: CRYSTAL2.TIF, Strength: 0.62 */
+    /* Bump map: BRICK.TIF, Strength: 0.02 */
+}
+
+#define WOODBEAM = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.05
+        roughness 0.714
+    }
+    pattern { color <0.000,0.000,0.000> }
+    /* Image map: ASHSEN_1.GIF, Strength: 1.00 */
+    /* Bump map: SIDNGHRB.CEL, Strength: 0.11 */
+}
+
+#define STONEARCH = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.05
+        roughness 0.714
+    }
+    pattern { color <0.376,0.349,0.486> }
+    /* Image map: NOISE_I.SXP, Strength: 0.66 */
+    /* Bump map: GRAVEL1.CEL, Strength: 0.02 */
+}
+
+#define WOODCLNG = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.05
+        roughness 0.714
+    }
+    pattern { color <0.298,0.180,0.043> }
+    /* Image map: ASHSEN_1.GIF, Strength: 0.58 */
+    /* Bump map: SIDNGHRB.CEL, Strength: 0.12 */
+}
+
+#define SLATE = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.05
+        roughness 0.714
+    }
+    pattern { color <0.376,0.349,0.220> }
+    /* Bump map: BRNBRICB.CEL, Strength: 0.08 */
+}
+
+#define STONE_COMPOSITE = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.05
+        roughness 0.714
+        metallic
+    }
+    pattern { color <0.420,0.396,0.506> }
+    /* Image map: BRICK-T.TIF, Strength: 0.62 */
+    /* Bump map: BRICK-T.TIF, Strength: 0.06 */
+}
+
+#define STONE = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.05
+        roughness 0.714
+    }
+    pattern { color <0.376,0.349,0.486> }
+    /* Image map: NOISE_I.SXP, Strength: 0.66 */
+    /* Bump map: BRICK-T.TIF, Strength: 0.07 */
+}
+
+#define LEAD = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.03
+        roughness 1.000
+        metallic
+    }
+    pattern { color <0.247,0.247,0.247> }
+}
+
+//   Object    CenterX    CenterY    CenterZ    LengthX    LengthY    LengthZ
+// ---------- ---------- ---------- ---------- ---------- ---------- ----------
+// Object01      5087.91     110.62     405.94     104.25     875.04     772.19
+// Rose_Windw    5091.00       0.00     312.36      62.22       0.00      61.34
+// archbeam02    5091.31    -122.88     312.04     180.41      17.55     210.21
+// circlewn01    5090.95       0.00     311.99      62.73       0.00      62.73
+// stonebase     5095.01    -166.86     212.96     201.27     341.06      18.98
+// wallbox       5090.03    -164.80     267.42     183.52     336.92      22.43
+// archbeam03    5090.88      -9.20     312.04     180.41      17.55     210.21
+// archbeam01    5090.88    -238.56     312.04     180.41      17.55     210.21
+// ceiling       5090.87    -275.40     348.03     175.23     549.85     141.36
+// floor         5090.83    -275.40     211.54     196.15     615.83       0.00
+// sidewalls     5090.87    -275.40     245.53     175.23     549.85      67.98
+// wallarch      5090.87      -0.48     314.77     175.23       0.00     206.46
+// ring          5090.87       4.92     312.12      88.59      27.23      88.59
+// Rose_Lead     5090.95       0.61     312.18      63.84       2.60      63.84
+
+#include "kyrka.iti"
+

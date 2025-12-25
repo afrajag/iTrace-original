@@ -1,0 +1,193 @@
+world
+{
+  ambient_light <0.6,0.6,0.6>
+  background_color <0,0.6,1.0>
+}
+
+camera
+{
+  position <2,8,-18>
+  look_at <0,2,0>
+  fov 65
+  //aperture 3.0
+  aspect 1
+}
+
+light extended
+{
+  position <-5,8,3>
+  radius 0.2
+  color <1,1,1>
+  intensity 60
+  attenuation 2
+}
+
+light extended
+{
+  position <5,8,-3>
+  radius 0.2
+  color <1,1,1>
+  intensity 60
+  attenuation 2
+}
+
+
+object
+{
+  plane { normal y }
+  material
+  {
+    pattern { checker <1,1,1> <1,0,0> scale 7 }
+    finish { specular 0.1 diffuse 0.9 roughness 0.02 ambient 0.4 }
+  }
+}
+
+
+#define palla = object
+{
+  sphere { }
+  material
+  {
+    pattern { color 0.5 }
+    finish { reflect 0.9 specular 0.2 diffuse 0.1 roughness 0.01 ambient 0.2 }
+  }
+}
+
+#define filo = object
+{
+  cylinder { base 0 apex -3*y radius 0.075 }
+  material
+  {
+    pattern { color <0,1,0> }
+    finish { diffuse 1 specular 0 ambient 0.1}
+  }
+}
+
+/*-----------------------------------------------*/
+#define pippo = 0
+
+#while (pippo<7)
+
+  object
+  {
+    palla
+    translate <-7,2,0>+2*x*pippo
+  }
+
+  object
+  {
+    filo
+    translate <-7,6,0>+2*x*pippo
+  }
+  #define pippo=pippo+1
+
+#end
+
+union
+{
+  object
+  {
+    palla
+    translate <0,-4,0>
+  }
+
+  object
+  {
+    filo
+  }
+
+  rotate <0,0,45-(22*time)>
+  translate <7,6,0>
+}
+
+
+
+object
+{
+  cylinder { base <-7,6,0> apex <7,6,0> radius 0.2 }
+  material
+  {
+    pattern { color <0,1,0> }
+    finish { diffuse <1,1,1> specular <0,0,0> ambient 0.1}
+  }
+}
+
+object
+{
+  cylinder { base <-7,6,0> apex <-7,5,-2.5> radius 0.2 }
+  material
+  {
+    pattern { color <0,1,0> }
+    finish { diffuse <1,1,1> specular <0,0,0> ambient 0.1}
+  }
+}
+
+object
+{
+  cylinder { base <-7,5,-2.5> apex <-7,-1,-4> radius 0.2 }
+  material
+  {
+    pattern { color <0,1,0> }
+    finish { diffuse <1,1,1> specular <0,0,0> ambient 0.1}
+  }
+}
+
+object
+{
+  cylinder { base <-7,6,0> apex <-7,5,2.5> radius 0.2 }
+  material
+  {
+    pattern { color <0,1,0> }
+    finish { diffuse <1,1,1> specular <0,0,0> ambient 0.1}
+  }
+}
+
+object
+{
+  cylinder { base <-7,5,2.5> apex <-7,-1,4> radius 0.2 }
+  material
+  {
+    pattern { color <0,1,0> }
+    finish { diffuse <1,1,1> specular <0,0,0> ambient 0.1}
+  }
+}
+
+object
+{
+  cylinder { base <7,6,0> apex <7,5,-2.5> radius 0.2 }
+  material
+  {
+    pattern { color <0,1,0> }
+    finish { diffuse <1,1,1> specular <0,0,0> ambient 0.1}
+  }
+}
+
+object
+{
+  cylinder { base <7,5,-2.5> apex <7,-1,-4> radius 0.2 }
+  material
+  {
+    pattern { color <0,1,0> }
+    finish { diffuse <1,1,1> specular <0,0,0> ambient 0.1}
+  }
+}
+
+object
+{
+  cylinder { base <7,6,0> apex <7,5,2.5> radius 0.2 }
+  material
+  {
+    pattern { color <0,1,0> }
+    finish { diffuse <1,1,1> specular <0,0,0> ambient 0.1}
+  }
+}
+
+object
+{
+  cylinder { base <7,5,2.5> apex <7,-1,4> radius 0.2 }
+  material
+  {
+    pattern { color <0,1,0> }
+    finish { diffuse <1,1,1> specular <0,0,0> ambient 0.1}
+  }
+}

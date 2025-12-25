@@ -1,0 +1,84 @@
+#include "colors.iti"
+
+/* Spotlight: Light01 */
+light spot
+{
+  position <7.5749,5.6408,6.7142>
+color <0.71,0.71,0.71>
+    look_at <0.2757,0.3105,0.0000>
+    aperture 0.50
+    falloff 24.50
+}
+
+/* Spotlight: Light02 */
+light spot
+{
+  position <-7.1012,5.5564,6.7780>
+color <0.71,0.71,0.71>
+    look_at <0.2757,0.3105,0.0000>
+    aperture 0.50
+    falloff 26.25
+}
+
+/* Camera: Camera01 */
+camera
+{
+  position <0.2606,-5.2139,2.3470>
+  look_at <0.2824,-0.0641,0.0841>
+  up <0,0,1>
+  fov 35.68
+  aspect -1.333
+}
+
+/* Spotlight: Light03 */
+light spot
+{
+  position <0.0746,-0.0365,14.1909>
+color <1.00,1.00,1.00>
+    look_at <-0.0714,0.0000,92.5751>
+    aperture 0.50
+    falloff 80.00
+}
+
+#define SKY = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.03
+        roughness 1.000
+        metallic
+    }
+    pattern { color <0.227,0.227,0.227> }
+}
+
+#define FLOOR = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.03
+        roughness 1.000
+        metallic
+    }
+    pattern { color <0.227,0.227,0.227> }
+}
+
+#define DIAMOND = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 1.00
+        roughness 0.031
+        ior 1.1
+        solid
+    }
+    pattern { color <0.959,0.959,0.959,0.930> }
+}
+
+//   Object    CenterX    CenterY    CenterZ    LengthX    LengthY    LengthZ
+// ---------- ---------- ---------- ---------- ---------- ---------- ----------
+// Sky              0.53      -0.14      47.66     195.62     195.62      97.81
+// Floor            1.84      -0.10      -1.27     208.00     202.09       0.00
+// JB_Diamond       0.25      -0.07      -0.06       3.60       3.60       2.40
+
+#include "diam.iti"
+

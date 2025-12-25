@@ -1,0 +1,48 @@
+world
+{
+  //ambient_light <0.6,0.6,0.6>
+  background_color <0,0,0>
+  //scatter 15 { density 0.7 turbulence 0.8 scale <0.3,0.3,0.3> }
+}
+
+camera
+{
+  position <0,6,-15>
+  look_at <0,2,0>
+  fov 53.13
+  //aperture 3.0
+  aspect 4/3
+}
+
+light
+{
+  position <0,50,0>
+  look_at <0,2,0>
+  aperture 15
+  falloff 20
+  color <1,1,1>
+  intensity 1
+  attenuation 0
+}
+
+object
+{
+  plane { normal y }
+  material
+  {
+   pattern { color <0.6,0.6,0.6> }
+    finish { diffuse 0.7 ambient 0.1 }
+  }
+}
+
+object
+{
+  plane { normal y translate 10*y }
+  material
+  {
+   pattern { color <0.7,0.7,1.0,0.9> }
+   finish { solid ior 1.1 caustic 100 1.0 reflect 0.7 }
+   translate <5,0,-10>
+   normal { bumps 0.5 }
+  }
+}

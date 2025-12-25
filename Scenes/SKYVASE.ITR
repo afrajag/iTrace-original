@@ -1,0 +1,155 @@
+#include "colors.iti"
+
+#define DMF_Hyperboloid = object
+{
+  quadric
+  {
+    /* Like Hyperboloid_Y, but more curvy */
+    <1.0,-1.0,1.0>
+    <0.0,0.0,0.0>
+    <0.0,0.0,0.0>
+    -0.5
+  }
+}
+
+world { background_color 0 }
+
+camera
+{
+  position <0.0,28.0,-200.0>
+  aspect 4/3
+  fov 28
+  look_at <0.0,-12.0,0.0>
+}
+
+/* Light behind viewer postion (pseudo-ambient light) */
+light
+{
+  position <100.0,500.0,-500.0>
+  intensity 1
+  attenuation 0
+}
+
+//da textures.inc
+
+#define Bright_Blue_Sky = pattern
+{
+  bozo
+  turbulence 0.56
+  color_map
+  {
+    [ 0.5 <0.5,0.5,1.0> ]
+    [ 0.6 <1.0,1.0,1.0> ]
+    [ 1.0 <0.5,0.5,0.5> ]
+  }
+}
+
+#define Metal = finish
+{
+  metallic ambient 0.2 diffuse 0.7
+  reflect 0.25  specular 0.75  roughness 1/80
+}
+
+
+union
+{
+  union
+  {
+    intersection
+    {
+      object { DMF_Hyperboloid scale <0.75,1.25,0.75> }
+      object { quadric
+               {
+                 <1.0,-1.0,1.0> <0.0,0.0,0.0> <0.0,0.0,0.0>
+                 -0.5 inverse
+               }
+               scale <0.70,1.25,0.70>
+             }
+      object { plane { normal y translate 0.7*y } }
+      object { plane { normal -y translate -y } }
+    }
+    object { sphere { radius 1 scale <1.6,0.75,1.6 > translate <0,-1.15,0> } }
+
+    scale <20,25,20>
+  }
+
+  object
+  {
+    sphere
+    {  /* Gold ridge around sphere portion of vase*/
+      radius 1 scale <1.6,0.75,1.6> translate -7*y scale <20.5,4.0,20.5>
+    }
+    material
+    {
+      finish { Metal }
+      pattern { color OldGold }
+    }
+  }
+  material
+  {
+    pattern
+    {
+      Bright_Blue_Sky turbulence 0.3 scale <8.0,4.0,4.0> rotate 15*z
+    }
+    finish
+    {
+      ambient 0.1 diffuse 0.75 specular 1 roughness 1/100 reflect 0.35
+    }
+  }
+}
+
+// da shapes2.inc
+
+#define Hexagon = intersection
+{
+/*
+   plane { normal x translate x }
+   plane { normal -x translate -x }
+*/
+   box { edges <2,4,4> }
+   plane { normal z translate z }  /* Rotate 90 in z axis to stand up */
+   plane { normal z translate z rotate < 60,0,0>}
+   plane { normal z translate z rotate <120,0,0>}
+   plane { normal z translate z rotate <180,0,0>}
+   plane { normal z translate z rotate <240,0,0>}
+   plane { normal z translate z rotate <300,0,0>}
+}
+
+// da textures.inc
+
+#define Sapphire_Agate = pattern
+{
+  agate
+  color_map
+  {
+    [ 0.0 <0.0,0.0,0.9> ]
+    [ 0.3 <0.0,0.0,0.8> ]
+    [ 1.0 <0.0,0.0,0.4> ]
+  }
+}
+
+/* Stand for the vase */
+object
+{
+  Hexagon
+  rotate -90.0*z             /* Stand it on end (vertical)*/
+  rotate -45*y               /* Turn it to a pleasing angle */
+  scale <40,25,40>
+  translate -70*y
+  material
+  {
+    pattern { Sapphire_Agate scale 10.0 }
+    finish { ambient 0.2 diffuse 0.75 reflect 0.85 }
+  }
+}
+
+union
+{
+  plane { normal z translate 50*z  rotate -45*y }
+  plane { normal z translate 50*z  rotate +45*y }
+  material
+  {
+    pattern { color DimGray }
+    finish { ambient 0.2 diffuse 0.75 reflect 0.5 }
+  }
+}

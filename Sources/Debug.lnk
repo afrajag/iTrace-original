@@ -1,0 +1,16 @@
+system dos4g
+option stub=wstubq.exe
+option verbose
+option stack=250000
+debug all
+name i-trace
+file atmosph,bounds,boxes,bump,coni,csg
+file dischi,expr,grid,i-trace,init,main
+file mapping,pattern,messaggi,parse,piani
+file quadric,roots,sfere,shade,parsemat
+file material,token,tori,trace,tracray,trasf
+file triangle,tubi,vettori,reflect,map
+file refract,memory,poly,nurbs,surf_rev
+file path,extrusio,clip,tga,ambient,ambcomp
+file hf,blob,cook,phong,bezier,warps,camera
+file tree,sampling,bmp

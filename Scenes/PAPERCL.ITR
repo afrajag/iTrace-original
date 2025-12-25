@@ -1,0 +1,89 @@
+/*
+  paperclip, mimicked from the Cook/Porter/Carpenter article. if you
+  remove all the "sturm" keywords, and use the "zoom" camera, it makes
+  a great demo of the quartics numerical inaccuracies.
+
+  It looks pretty good at 640x480x20 iterations, but you could do with
+  less rays per pixel, especially if you use a higher resolution
+
+  HWN
+*/
+
+#include "colors.iti"
+
+world
+{
+ background_color 0.2
+}
+
+camera {
+  position <-3,7,-20>
+  look_at 0
+  fov 20
+  aspect 1.0
+}
+
+#define Wood_Finish = material
+{
+  pattern { color Brown }
+  finish { reflect 0.8 gloss 2.3 diffuse 0.85 ambient 0.05 }
+}
+
+#define table = object {
+    polygon { vertex 4 <-20,0,7> <7,0,7> <7,0,-12> <-20,0,-12> }
+    material { Wood_Finish }
+}
+
+#define paperclip = union
+{
+  intersection
+  {
+    torus { radii 0.3 0.05 sturm }
+    plane { normal y }
+  }
+  object { cylinder { base <-0.3,0,0> apex <-0.3,2,0> radius 0.05 } }
+  object { cylinder { base <0.3,0,0>  apex <0.3,1.25,0> radius 0.05 } }
+  intersection
+  {
+    torus { radii 0.25 0.05 sturm }
+    plane { normal -y }
+    translate <-0.05,2,0>
+  }
+  object { cylinder { base <0.2,0.5,0> apex <0.2,2.0,0> radius 0.05 } }
+  intersection
+  {
+    torus { radii 0.2 0.05 sturm }
+    plane { normal y }
+    translate <0,0.5,0>
+  }
+  object { cylinder { base <-0.2,0.5,0> apex <-0.2,1.25,0> radius 0.05 } }
+  material
+  {
+    pattern { color 1 }
+    finish { specular 0.5 roughness 0.15 blinn diffuse 0.35 ambient 0.07 }
+  }
+  translate <0,0.35,0>
+}
+
+object { paperclip }
+object { table }
+
+/* high noon */
+light extended
+{
+  position <-6,13,-13>
+  color 0.4
+  radius 2
+  intensity 1
+  attenuation 0
+}
+
+/* casting low shadow */
+light extended
+{
+  position <-3,10,40>
+  color 0.4
+  radius 3
+  intensity 1
+  attenuation 0
+}

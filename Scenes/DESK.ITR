@@ -1,0 +1,218 @@
+#define Desk_wood = material
+{
+  pattern { wood turbulence 0.1 scale 0.05 }
+  finish { diffuse 0.8 specular 0.1 }
+}
+
+#define Wall_paper =   material
+{
+  pattern { image_map { bmp "cerchi.bmp" interpolation } }
+  finish { diffuse 0.9 specular 0 }
+}
+
+
+camera
+{
+  position <-3,7,-9>
+  look_at <0,0,0>
+  fov 20
+}
+
+light extended
+{
+  position <-5,4,-4>
+  color 1
+  radius 0.1
+  intensity 13
+  attenuation 1
+}
+
+
+
+object
+{
+  box { edges <4,0.1,2> }
+  material
+  {
+    Desk_wood
+  }
+}
+
+
+object
+{
+  box { edges <3.6,0.6,1.5> }
+  material
+  {
+    Desk_wood
+  }
+  translate -0.35*y
+}
+
+object
+{
+  box { edges <1,0.4,0.1> }
+  material
+  {
+    Desk_wood
+  }
+  translate -0.35*y
+  translate -0.8*z
+}
+
+#define gamba = object
+{
+  cylinder { base <0,-0.65,0> apex <0,-3.65,0> radius 0.15 }
+  material
+  {
+    Desk_wood
+  }
+}
+
+object { gamba translate <-1.65, 0, 0.6>}
+object { gamba translate <1.65, 0, 0.6>}
+object { gamba translate <1.65, 0, -0.6>}
+object { gamba translate <-1.65, 0, -0.6>}
+
+
+object
+{
+  cylinder { base <0,-0.35,-0.8> apex <0,-0.35,-0.9> radius 0.02 }
+  material
+  {
+    Desk_wood
+  }
+}
+
+object
+{
+  sphere { radius 0.03 translate <0,-0.35,-0.92> }
+  material
+  {
+    Desk_wood
+  }
+}
+
+difference
+{
+  sphere { radius 0.3 }
+  sphere { radius 0.295 }
+  plane { normal -y translate 0.18*y }
+  translate <-0.8,0.3,0.5>
+  material
+  {
+    pattern { color <1,1,1,1> }
+    finish { ior 1.3 diffuse 0.1 specular 0.6 roughness 0.02 caustic 100 1.6 solid }
+  }
+}
+
+difference
+{
+  sphere { radius 0.2945 }
+  plane { normal -y  translate 0.15*y }
+  translate <-0.8,0.3,0.5>
+  material
+  {
+    pattern { color <0.6,0.6,1,1> }
+    finish { ior 1.2 diffuse 0.1 specular 0.6 roughness 0.02 caustic 100 1.6 solid }
+  }
+}
+
+
+object
+{
+  polygon { vertex 4 <0,0,0> <0.63,0,0> <0.63,0,0.891> <0,0,0.891> }
+  material
+  {
+    pattern { image_map { tga "pic.tga" } rotate 180*z rotate 90*x scale <0.63,1,0.891> }
+    finish { diffuse 0.9 specular 0.1 }
+  }
+  rotate <0,-20,0>
+  translate <-1.2,0.051,-0.9>
+}
+
+object
+{
+  polygon { vertex 4 <-10,-3.65,1> <-10,5,1> <2,5,1> <2,-3.65,1> no_optimization }
+  material
+  {
+    Wall_paper
+  }
+}
+
+object
+{
+  polygon { vertex 4 <2,5,1> <2,-3.65,1> <2,-3.65,-11> <2,5,-11> no_optimization }
+  material
+  {
+    Wall_paper rotate 90*y
+  }
+}
+
+object
+{
+  polygon { vertex 4 <-10,-3.65,1> <2,-3.65,1> <2,-3.65,-11> <-10,-3.65,-11> no_optimization }
+  material_map
+  {
+    checker
+    material
+    {
+      pattern { color <0,0,0> }
+    }
+    material
+    {
+      pattern { color <1,0.8,0.8> }
+      finish { diffuse 0.3 specular 0.1 roughness 0.1 reflect 0.6 gloss 8 }
+    }
+  }
+}
+
+
+difference
+{
+  box { edges <4,1,4> translate <0,0.5,0> }
+  cylinder { base <0,1,-2.5> apex <0,1,2.5> radius 0.3 capped }
+  cylinder { base <-2.5,1,0> apex <2.5,1,0> radius 0.3 capped  }
+  sphere { radius 1.875 translate <0,1.875+0.25,0> }
+  material
+  {
+    pattern { granite scale 2 }
+    finish  { metallic specular 0.9 diffuse 0.5 roughness 1/50 }
+  }
+  scale 0.1
+  rotate 30*y
+  translate <0.3,0.051,-0.2>
+}
+
+
+#define p1 = <0.3,0.7,0>
+#define p2 = <0.45,0.9,0>
+#define p3 = <0.45,0.8,0>
+
+#define lamp = union
+{
+  cylinder { base <0,0,0> apex <0,0.1,0> radius 0.15 capped }
+  sphere { radius 0.048 translate <0,0.1,0> }
+  cylinder { base <0,0.1,0> apex p1 radius 0.02 }
+  sphere { radius 0.03 translate p1 }
+  cylinder { base p1 apex p2 radius 0.02 }
+  sphere { radius 0.03 translate p2 }
+  cylinder { base p2 apex p3 radius 0.02 }
+  object
+  {
+    sphere { radius 0.1 translate p3-(0.1*y) }
+    clipped_by { plane { normal -y translate p3-(0.1*y) } }
+  }
+}
+
+object { lamp rotate 160*y translate <2-0.2,0.05,1-0.2> }
+
+
+light extended
+{
+  position <0.45*cos(160*pi/180),0.8,-0.45*sin(160*pi/180)>+<2-0.2,0.05,1-0.2>-(0.06*y)
+  color 1
+  radius 0.05
+  intensity 2
+  attenuation 1
+}

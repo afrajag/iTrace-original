@@ -1,0 +1,58 @@
+#include "colors.iti"
+
+world
+{
+  background_color <0,0,0>
+  scatter { distance 5 sample 25 }
+}
+
+camera
+{
+  position <0,6,-25>
+  look_at <0,2,0>
+  fov 65
+  //aperture 3.0
+  aspect 4/3
+}
+
+light
+{
+  position <0,30,0>
+  look_at <0,2,0>
+  aperture 15
+  falloff 20
+  color <1,1,1>
+  intensity 100
+  attenuation 2
+  scatter
+}
+
+object
+{
+  plane { normal y }
+  material
+  {
+   pattern { color SteelBlue }
+    finish { diffuse 0.7 ambient 0.3 }
+  }
+}
+
+object
+{
+  plane { normal y translate 10*y }
+  material
+  {
+   pattern { color NeonBlue+<0,0,0,0.9> }
+   finish { solid ior 1.1 caustic 100 1.7 reflect 0.7 }
+   normal { ripples 0.5 sources 5 scale 5 }
+   translate <5,0,-10>
+  }
+}
+
+object
+{
+  sphere {}
+  scale <5,1,5>
+  translate 1.1*y
+  material { pattern { color <1,0.1,0.1> } }
+}

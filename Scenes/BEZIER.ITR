@@ -1,0 +1,52 @@
+#include "colors.iti"
+
+world
+{
+  ambient_light <0.1,0.1,0.1>
+  background_color <0,0.6,1>
+}
+
+camera
+{
+   position <0.0, 0.0, -15.0>
+   aspect 4/3
+   up        <0.0, 1.0,  0.0>
+   look_at <0.0, 0.0, -14.0>
+   fov 53
+}
+
+// Light source
+light
+{
+  position <5, 7, -5>
+  color White
+}
+
+object
+{
+  bezier_patch
+  {
+    tollerance 10.0
+    vertex < 0.0,  0.0,  2.0>  < 1.0,  0.0,  0.0>  < 2.0,  0.0,  0.0>  < 3.0,  0.0,  -2.0>
+           < 0.0,  1.0,  0.0>  < 1.0,  1.0,  0.0>  < 2.0,  1.0,  0.0>  < 3.0,  1.0,   0.0>
+           < 0.0,  2.0,  0.0>  < 1.0,  2.0,  0.0>  < 2.0,  2.0,  0.0>  < 3.0,  2.0,   0.0>
+           < 0.0,  3.0,  2.0>  < 1.0,  3.0,  0.0>  < 2.0,  3.0,  0.0>  < 3.0,  3.0,  -2.0>
+  }
+  material
+  {
+    pattern { checker Red Blue scale 2 rotate 90*x }
+    finish { ambient 0.1 diffuse 0.9 specular 1 blinn }
+  }
+  translate <-1.5, -1.5, 0>
+  scale 2
+  rotate <30, -60, 0>
+}
+
+object
+{
+  plane { normal z  translate 500*z }
+  material
+  {
+    pattern { color 0.4 }
+  }
+}

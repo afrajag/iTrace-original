@@ -1,0 +1,130 @@
+#include "colors.iti"
+
+/* Light: Light01 */
+light
+{
+  position <-279.5491,-854.0175,34.8584>
+  color <1.00,1.00,1.00>
+}
+
+/* Light: Light02 */
+light
+{
+  position <122.9355,252.2776,217.6129>
+  color <1.00,1.00,1.00>
+}
+
+/* Camera: Camera01 */
+camera
+{
+  position <-198.5506,-308.1050,-20.0809>
+  look_at <-23.2402,-58.6129,57.2768>
+  up <0,0,1>
+  fov 39.10
+  aspect -1.333
+}
+
+#define COBRA_white_8 = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.03
+        roughness 1.000
+    }
+    pattern { color <1.000,1.000,1.000> }
+}
+
+#define COBRA_yellow_7 = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.03
+        roughness 1.000
+        metallic
+    }
+    pattern { color <1.000,1.000,0.000> }
+}
+
+#define COBRA_red_6 = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.03
+        roughness 1.000
+        metallic
+    }
+    pattern { color <1.000,0.000,0.000> }
+}
+
+#define COBRA_medium_re = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.03
+        roughness 1.000
+        metallic
+    }
+    pattern { color <0.478,0.000,0.000> }
+}
+
+#define COBRA_dark_gray = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.03
+        roughness 1.000
+        metallic
+    }
+    pattern { color <0.412,0.412,0.412> }
+}
+
+#define COBRA_dark_gr2 = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.03
+        roughness 1.000
+        metallic
+    }
+    pattern { color <0.157,0.212,0.247> }
+}
+
+#define COBRA_dark_mode = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.03
+        roughness 1.000
+        metallic
+    }
+    pattern { color <0.118,0.220,0.161> }
+}
+
+#define COBRA_dark_mo1 = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.03
+        roughness 1.000
+        metallic
+    }
+    pattern { color <0.118,0.220,0.161> }
+}
+
+#define COBRA_black_0 = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.03
+        roughness 1.000
+        metallic
+    }
+    pattern { color <0.000,0.000,0.000> }
+}
+
+//   Object    CenterX    CenterY    CenterZ    LengthX    LengthY    LengthZ
+// ---------- ---------- ---------- ---------- ---------- ---------- ----------
+// COBRA          -41.99       0.00      56.00     187.38     283.81      70.96
+
+#include "cobra.iti"
+

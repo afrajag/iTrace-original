@@ -1,0 +1,117 @@
+// Glass Finishes
+
+#define F_Glass1 = finish
+{
+  specular 1 roughness 0.001 blinn ambient 0
+  diffuse 0 reflect 0.1 ior 1.5
+}
+
+#define F_Glass2 = finish
+{
+  ambient 0 diffuse 0 reflect 0.5
+  ior 1.5 specular 0.3 roughness 1/60
+}
+
+#define F_Glass3 = finish
+{
+  ambient 0.1 diffuse 0.1 reflect 0.1
+  ior 1.45 specular 0.8 roughness 0.003 blinn
+}
+
+#define F_Glass4 = finish
+{
+  ambient 0.1 diffuse 0.1 reflect .25
+  ior 1.5 specular 1 roughness 0.001 blinn
+}
+
+// Glass Textures
+
+// Simple clear glass
+#define T_Glass1 = material
+{
+  pattern { color <1.0,1.0,1.0,0.7> }
+  finish  { F_Glass1 }
+}
+
+// More like an acrylic plastic
+#define T_Glass2 = material
+{
+  pattern { color <1.0,1.0,1.0,1.0> }
+  finish  { F_Glass2 }
+}
+
+
+// An excellent lead crystal glass!
+#define T_Glass3 = material
+{
+  pattern { color <0.98,0.98,0.98,0.9> }
+  finish { F_Glass3 }
+}
+
+#define T_Glass4 = material
+{
+  pattern { color <0.98,1.0,0.99,0.75> }
+  finish { F_Glass4 }
+}
+
+
+#define T_Old_Glass= material
+{
+  finish { F_Glass4 }
+  pattern { color <0.8,0.9,0.85,0.85> }
+}
+
+#define T_Winebottle_Glass= material
+{
+  finish { F_Glass4 }
+  pattern { color <0.4,0.72,0.4,0.6> }
+}
+
+#define T_Beerbottle_Glass= material
+{
+  finish { F_Glass4 }
+  pattern { color <0.7,0.5,0.1,0.6> }
+}
+
+
+
+// A few color variations on Norm's glass
+// Ruby glass
+#define T_Ruby_Glass = material
+{
+  finish { F_Glass4 }
+  pattern { color <0.9,0.1,0.2,0.8> }
+}
+
+#define T_Green_Glass = material
+{
+  pattern { color <0.8,1,0.95,0.9> }
+  finish { F_Glass3 }
+}
+
+#define T_Dark_Green_Glass= material
+{
+  finish { F_Glass4 }
+  pattern { color <0.1,0.7,0.8,0.8> }
+}
+
+#define T_Yellow_Glass= material
+{
+  finish { F_Glass4 }
+  pattern { color <0.8,0.8,0.2,0.8> }
+}
+
+// Orange/Amber glass
+#define T_Orange_Glass= material
+{
+  finish { F_Glass4 }
+  pattern { color  <1.0,0.5,0.0,0.8> }
+}
+
+// Vicks bottle, glass
+#define T_Vicksbottle_Glass= material
+{
+  finish { F_Glass4 }
+  pattern { color <0.1,0.15,0.5,0.9> }
+}
+

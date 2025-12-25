@@ -1,0 +1,158 @@
+#define Ellipsoid = object { sphere { radius 1 } }
+
+#define Sphere = object { sphere { radius 1 } }
+
+#define Cylinder_X = object
+{
+  cylinder
+  {
+    base 0 apex x radius 1 infinite
+  }
+}
+
+#define Cylinder_Y = object
+{
+  cylinder
+  {
+    base 0 apex y radius 1 infinite
+  }
+}
+
+#define Cylinder_Z = object
+{
+  cylinder
+  {
+    base 0 apex z radius 1 infinite
+  }
+}
+
+// Infinite cones
+#define QCone_X = object
+{
+  quadric
+  {
+    <-1,1,1> <0,0,0> <0,0,0> 0
+  }
+}
+
+#define QCone_Y = object
+{
+  quadric
+  {
+    <1,-1,1> <0,0,0> <0,0,0> 0
+  }
+}
+
+#define QCone_Z = object
+{
+  quadric
+  {
+    <1,1,-1> <0,0,0> <0,0,0> 0
+  }
+}
+
+// Unit cones
+// The Cone_n objects were formerly defined as intersections of
+// quadrics and boxes but now can be redefined with the cone primative.
+
+#define Cone_X = object
+{
+  cone { base x base_radius 0 apex -x apex_radius 1 capped }
+}
+#define Cone_Y = object
+{
+  cone { base y base_radius 0 apex -y apex_radius 1 capped }
+}
+#define Cone_Z = object
+{
+  cone { base z base_radius 0 apex -z apex_radius 1 capped }
+}
+
+// The Plane_nn objects were formerly defined as quadrics but now can
+// be redefined as a plane.
+
+#define Plane_YZ = object { plane { normal x } }
+#define Plane_XZ = object { plane { normal y } }
+#define Plane_XY = object { plane { normal z } }
+
+/* y^2 + z^2 - x = 0 */
+#define Paraboloid_X = object
+{
+  quadric
+  {
+    <0,1,1>
+    <0,0,0>
+    <-1,0,0>
+    0
+  }
+}
+
+/* x^2 + z^2 - y = 0 */
+#define Paraboloid_Y = object
+{
+  quadric
+  {
+    <1,0,1>
+    <0,0,0>
+    <0,-1,0>
+    0
+  }
+}
+
+/* x^2 + y^2 - z = 0 */
+#define Paraboloid_Z = object
+{
+  quadric
+  {
+    <1,1,0>
+    <0,0,0>
+    <0,0,-1>
+    0
+  }
+}
+
+/* y - x^2 + z^2 = 0 */
+#define Hyperboloid = object
+{
+  quadric
+  {
+    <-1,0,1>
+    <0,0,0>
+    <0,1,0>
+    0
+  }
+}
+
+#define Hyperboloid_Y = object
+{
+  quadric
+  {
+    <1,-1,1>
+    <0,0,0>
+    <0,0,0>
+    -1
+  }
+}
+
+#define UnitBox = object { box { edges <2,2,2> } }
+#define Cube = object { box { edges <2,2,2> } }
+
+// The Disk primitives are "capped" cylinders of unit length.
+//
+// They are now "unit" size, the same as a sphere with a radius of 1.
+// They will now scale evenly in all directions.
+
+#define Disk_X = object
+{
+  cylinder { base x apex -x radius 1 capped }
+}
+
+#define Disk_Y = object
+{
+  cylinder { base y apex -y radius 1 capped }
+}
+
+#define Disk_Z = object
+{
+  cylinder { base z apex -z radius 1 capped }
+}

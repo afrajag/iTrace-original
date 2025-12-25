@@ -1,0 +1,63 @@
+#include "colors.iti"
+
+/* Camera: Camera01 */
+camera
+{
+  position <-965.2102,-670.9669,-241.1049>
+  look_at <-68.4579,-23.8466,155.8184>
+  up <0,0,1>
+  fov 39.10
+  aspect -1.333
+}
+
+/* Light: Light01 */
+light
+{
+  position <-191.2917,363.6314,275.1841>
+  color <0.50,0.42,0.36>
+}
+
+/* Light: Light02 */
+light
+{
+  position <-72.9804,323.5482,786.6871>
+  color <1.00,1.00,0.62>
+}
+
+/* Light: Light03 */
+light
+{
+  position <104.0883,-339.6896,44.5780>
+  color <0.07,0.29,0.41>
+}
+
+#define Default = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 1.00
+        roughness 0.020
+    }
+    pattern { color <1.000,1.000,1.000> }
+}
+
+#define BLUE_GLASS = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 1.00
+        roughness 0.027
+        ior 1.1
+        solid
+    }
+    pattern { color <0.781,0.802,0.930,0.670> }
+}
+
+//   Object    CenterX    CenterY    CenterZ    LengthX    LengthY    LengthZ
+// ---------- ---------- ---------- ---------- ---------- ---------- ----------
+// dolph03         72.04       0.00     -88.18     554.86     173.22     184.40
+// dolph02       -200.27       0.00     144.70     553.86     173.22     212.43
+// Dolph01          3.89       0.00     422.25     468.63     173.22     288.80
+
+#include "dolphins.iti"
+

@@ -1,0 +1,107 @@
+#include "colors.iti"
+#include "finish.iti"
+#include "rad2.iti"
+
+world
+{
+  background_color White
+  ambient_light 0.1
+}
+
+camera
+{  //  Camera Camera01
+  position <-1.500,-29.900,2.000>
+  look_at   <0.50,0.000,-1.0>
+  up <0,0,1>
+
+  /*
+  direction <0.0,     0.0,  1.75>
+  sky       <0.0,     0.0,  1.0>  // Use right handed-system!
+  up        <0.0,     0.0,  1.0>  // Where Z is up
+  right     <1.3333,  0.0,  0.0>
+  look_at   <0.50  0.000 -1.0>
+  */
+
+  aspect -4/3
+  fov 31.8908
+}
+
+
+light extended {   // Light001
+  position <0.000,0.000,7.500>
+  radius 0.2
+  color 0.7
+  intensity 20
+  attenuation 1
+}
+
+light extended {   // Light002
+  position <4.000,15.000,7.500>
+  radius 0.2
+  color 0.7
+  intensity 20
+  attenuation 1
+}
+
+// ********  O B J E C T S *******
+#define A_Ball = object
+{ //  Sphere001
+  sphere { radius 1}
+  material { Ball_Texture }
+  scale <3.824621,3.824621,3.824621>
+  translate <-5.000000,20.000000,-3.000000>
+}
+
+
+#define Room = union
+{
+  object
+  {
+    // LeftWall
+    box { edges <2,2,2> }
+    material { LeftWallTex }
+    scale <0.010000,30.000999,10.001000>
+    translate <-10.000000,0.000000,0.000000>
+  }
+  object
+  {
+    // RightWall
+    box { edges <2,2,2> }
+    material { RightWallTex }
+    scale <0.010000,30.000999,10.001000>
+    translate <10.000000,0.000000,0.000000>
+  }
+  object
+  {
+    // Floor
+    box { edges <2,2,2> }
+    scale <20.010000,30.000999,0.00001>
+    translate <10.000000,0.000000,-9.999999>
+    material
+    {
+      pattern { checker ForestGreen SteelBlue scale <10,10,1> }
+      finish { reflect 0.15  ambient 0 }
+    }
+  }
+  object
+  {
+    // Room
+    box { edges <2,2,2> }
+    material { Room_Texture }
+    scale <10.000000,30.000000,10.000000>
+  }
+}
+
+object { Room }
+object { A_Ball }
+object
+{
+  sphere { radius 1}
+  material
+  {
+    pattern { color <1,1,0> }
+    finish { diffuse 1 }
+  }
+  scale 2.2
+  translate <5.000000,5.000000,-5.000000>
+}

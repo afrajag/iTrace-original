@@ -1,0 +1,4 @@
+  minmem = 512            At least 512K bytes of RAM is required.
+  maxmem = 32000
+  virtualsize = 48000    Swap file plus allocated memory is 48MB
+  swapname = c:\language\eyesoft\itrace\dos4gvm.swp

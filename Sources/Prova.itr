@@ -1,0 +1,44 @@
+world
+{
+  ambient_light <0.6,0.6,0.6>
+  background_color <0,0.6,1>
+  scatter { distance 10 sample 20 jitter 0.1 }
+}
+
+
+camera
+{
+   position <2,9,-8>
+   look_at <0,0,0>
+   aspect 4/3
+   up <0.0,1.0,0.0>
+   fov 60
+}
+
+light spot
+{
+  position <0,6.5,0>
+  look_at <0,0,0>
+  color 1
+  aperture 20
+  falloff 25
+  intensity 50
+  attenuation 2
+  scatter
+}
+
+plane
+{
+  translate 4*y
+  material
+  {
+    pattern { image_map { bmp "name.bmp" trasmit 0 1 once } rotate 90*x  translate <-0.5,0,-0.5> scale <1.8,1,1> }
+  }
+}
+
+plane
+{
+  translate -y
+  material { pattern { color 1 } }
+}
+

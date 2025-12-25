@@ -1,0 +1,64 @@
+world
+{
+  ambient_light <0.1,0.1,0.1>
+  background_color <0,0.6,1.0>
+}
+
+camera
+{
+  position <0,1.4, -1.9>
+  look_at <0,0.7,0>
+  fov 62
+  //aperture 3.0
+}
+
+light area
+{
+  //radius 0.1
+  position <-0.1,1.95,-0.1>
+  edges <0.2,0,0> <0,0,0.2>
+  color 1
+  intensity 5
+  attenuation 2
+}
+
+object
+{
+  box { edges <4,2,4> translate <0,1,0> }
+  material
+  {
+    pattern { color <1,1,1>}
+    finish { specular 0.1 diffuse 0.8 roughness 0.01 ambient 0.8 }
+  }
+}
+
+object
+{
+  sphere { radius 0.6 translate <0,0.6,0> }
+  material
+  {
+    pattern { color 1 }
+    finish { specular 0.3 diffuse 0.7 roughness 0.03 ambient 0.8 }
+  }
+}
+
+object
+{
+  polygon { vertex  4 <1.9,0,2> <1.9,0,-2> <1.2,2,-2> <1.2,2,2> }
+  material
+  {
+    pattern { color <1,0,0 > }
+    finish { specular 0 diffuse 0.8 roughness 0.02 ambient 0.8 }
+  }
+}
+
+object
+{
+  polygon { vertex  4 <-1.9,0,2> <-1.9,0,-2> <-1.2,2,-2> <-1.2,2,2> }
+  material
+  {
+    pattern { color <0,0,1> }
+    finish { specular 0 diffuse 0.8 roughness 0.02 ambient 0.8 }
+  }
+}
+

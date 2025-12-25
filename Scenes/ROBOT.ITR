@@ -1,0 +1,109 @@
+#include "colors.iti"
+
+/* Camera: Camera01 */
+camera
+{
+  position <1072.8390,-1504.5500,1272.3879>
+  look_at <-6.1602,-28.6256,-27.2782>
+  up <0,0,1>
+  fov 41.26
+  aspect -1.333
+}
+
+/* Light: Light01 */
+light
+{
+  position <941.5319,-781.3810,843.9290>
+  color <0.55,0.55,0.55>
+}
+
+/* Spotlight: Light02 */
+light spot
+{
+  position <-328.1903,-1018.4644,1591.2814>
+color <1.00,1.00,1.00>
+    look_at <-18.6508,-738.8054,-212.8073>
+    aperture 0.50
+    falloff 12.00
+}
+
+#define RED_GLASS = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 1.00
+        roughness 0.027
+        ior 1.1
+        solid
+    }
+    pattern { color <0.911,0.752,0.752,0.670> }
+}
+
+#define GRAY_SEMIGLOSS = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.42
+        roughness 0.079
+        metallic
+    }
+    pattern { color <0.663,0.663,0.663> }
+}
+
+#define GOLD = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.54
+        roughness 0.062
+        metallic
+    }
+    pattern { color <0.553,0.408,0.196> }
+}
+
+#define BRASS_GIFMAP = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 0.98
+        roughness 0.034
+        metallic
+        reflect 0.300
+    }
+    pattern { color <0.580,0.424,0.196> }
+}
+
+#define CREAM_PLASTIC = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 1.00
+        roughness 0.029
+    }
+    pattern { color <0.757,0.773,0.463> }
+}
+
+#define CHROME_GIFMAP = material {
+    finish {
+        ambient 0.10
+        diffuse 0.90
+        specular 1.00
+        roughness 0.023
+        reflect 0.995
+    }
+    pattern { color <0.000,0.000,0.000> }
+}
+
+//   Object    CenterX    CenterY    CenterZ    LengthX    LengthY    LengthZ
+// ---------- ---------- ---------- ---------- ---------- ---------- ----------
+// Box            -19.98    -749.67    -227.95      79.01      86.54     204.24
+// Floor           -2.10   -1514.86    -339.09   25724.66   23600.61       0.00
+// Base           -15.13      76.18     -49.71     300.00     300.00     550.00
+// Hand           -20.00    -730.00     475.00     160.00     110.00     100.00
+// H_Shaft        -20.63    -387.10     470.60      50.00     572.88      50.00
+// H_Arm          -20.00     -50.00     470.00      80.00     659.20      80.00
+// Hinge          -20.00      80.00     435.00     160.00     100.00     110.00
+// V_Shaft        -15.00      76.44      95.00      50.00      50.00     572.88
+
+#include "robot.iti"
+

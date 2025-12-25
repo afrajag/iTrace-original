@@ -1,0 +1,33 @@
+#define Room_Texture = material
+{
+  pattern
+  {
+    color <0.82,0.82,0.82>
+  }
+  finish { ambient 0.35 diffuse 0.65 }
+}
+
+
+#define Ball_Texture = material {
+   pattern {
+     color <0.95,0.95,1.0>
+   }
+   finish {
+     Shiny
+     diffuse 0.65
+     ambient 0.375
+   }
+}
+
+#define LeftWallTex = material
+{
+  pattern { color <.85,.05,.05> }
+  finish { ambient 0.35 diffuse 0.65 }
+}
+
+#define RightWallTex = material
+{
+  pattern { color <0.041,0.050,0.479> }
+  finish { ambient 0.35 diffuse 0.65 }
+}
+

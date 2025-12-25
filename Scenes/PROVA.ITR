@@ -1,0 +1,49 @@
+world
+{
+  ambient_light <0.6,0.6,0.6>
+  background_color <0,0.6,1>
+//  scatter { sample 30 distance 4 }
+/*  background_material
+  {
+    pattern { bozo }
+  }
+  */
+}
+
+
+camera
+{
+   position <0,2,-5>
+   look_at <0,0,0>
+   aspect 4/3
+   up <0.0,1.0,0.0>
+   fov 60
+}
+
+light
+{
+  position <5,8,-5>
+  look_at <0,0,0>
+  color 1
+  intensity 150
+  attenuation 2
+}
+
+cylinder{base<-1,-5,0>apex <1,5,0>radius 0.4 material{pattern { checker 1 0 } } }
+
+plane
+{
+  translate -5*y
+  material { pattern { color <1,0.859,0.647> } normal { wrinkles 0.8 } }
+}
+
+plane
+{
+  material
+  {
+    pattern { color <1,1,1,1> }
+    finish { diffuse 0.0 specular 0.7 roughness 0.1 solid ior 1.33 }
+    normal { bumps 0.5 warps { turbulence 1 } scale 3 }
+  }
+}
+

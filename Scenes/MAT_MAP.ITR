@@ -1,0 +1,40 @@
+world
+{
+  ambient_light <1,1,1>
+  background_color <0,0.6,1>
+}
+
+camera
+{
+   position <0, 7, 0.0>
+   look_at <0,0,0>
+   aspect 4/3
+   up <0.0,0.0,1.0>
+   fov 55
+}
+
+light
+{
+  position <2,10.0,-5>
+  color 1
+  intensity 1
+  attenuation 0
+}
+
+object
+{
+  plane { }
+  material_map
+  {
+    hexagon
+    material_map
+    {
+      checker
+      material { pattern { wood rotate 90*x} }
+      material { pattern { bozo scale 0.5 } }
+      scale 0.5
+    }
+    material { pattern { agate } }
+    material { pattern { granite } }
+  }
+}

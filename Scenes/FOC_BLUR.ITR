@@ -1,0 +1,86 @@
+world
+{
+  ambient_light <0.2,0.2,0.2>
+  background_color <0,0.6,1>
+}
+
+camera {
+   position <0,2,-8>
+   look_at <0,0,-1>
+   aspect 4/3
+   up <0.0,1.0,0.0>
+   fov 45
+   aperture 2.5
+}
+
+light extended
+{
+  position <3,5.0,-4>
+  radius 1
+  color 1
+  intensity 24
+  attenuation 2
+}
+
+light extended
+{
+  position <-3,7.0,-4>
+  radius 1
+  color 1
+  intensity 24
+  attenuation 2
+}
+
+object
+{
+  plane { }
+  material
+  {
+    pattern { hexagon <1,0,0> <0,1,0> <0,0,1> }
+    finish { diffuse 1 specular 0  ambient 1 }
+  }
+}
+
+#include "Pinkmarb.map"
+
+object
+{
+  sphere { }
+  material
+  {
+    pattern { marble turbulence 0.5 color_map { p_marb } }
+    finish { diffuse 0.9 specular 0.8 roughness 1/80  ambient 0.6 reflect 0.04 }
+  }
+  translate y
+}
+
+object
+{
+  sphere { radius 0.8 translate <2,0.8,-0.1> }
+  material
+  {
+    pattern { color <0.795,0.490,0.095> }
+    finish cook_torrance { specular <0.795,0.490,0.095> diffuse 0.5*<0.795,0.490,0.095> ambient <0.795,0.490,0.095>*0.2 roughness 0.3 reflect 0.4 }
+    normal { bumps 0.6 scale <0.1,0.1,0.1> }
+  }
+}
+
+object
+{
+  sphere { radius 0.8 translate <-2,0.8,-0.1> }
+  material
+  {
+    pattern { color <1,1,1,0.8> }
+    finish { specular 1  diffuse 0.4 roughness 1/100 solid ior 1.33 }
+  }
+}
+
+object
+{
+  sphere { radius 0.5 translate <0,1,-4> }
+  material
+  {
+    pattern { color <0.8,0.8,0.8> }
+    finish cook_torrance { specular 0.4 diffuse 0.4 ambient 0.2 roughness 0.05 reflect 0.1 }
+  }
+}

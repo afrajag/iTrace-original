@@ -1,0 +1,181 @@
+world
+{
+  ambient_light 0.5
+  background_color <0,0.6,1>
+}
+
+camera
+{
+  position <-3,7,-17>
+  look_at <-3,4,0>
+  fov 55
+  //aperture 3.0
+  aspect 4/3
+}
+
+light
+{
+  position <-10,15,-10>
+  color <1,1,1>
+  intensity 28
+  attenuation 1
+}
+
+light spot
+{
+  position <7,15,7>
+  look_at <3,3,3>
+  aperture 45
+  falloff 50
+  color <1,1,1>
+  intensity 12
+  attenuation 1.5
+}
+
+object
+{
+  plane { normal y no_optimization translate <0,-0.3,0> }
+  material
+  {
+    pattern { agate scale <3,3,3> }
+    finish { ambient 0.2 specular 0.5 diffuse 0.7 roughness 1/40 }
+  }
+}
+
+
+object
+{
+  cylinder { base <0,0,0> apex <0,0.5,0> radius 2.5 capped }
+  material
+  {
+    pattern { wood turbulence 0.6 }
+    finish { specular 0.9 diffuse 0.5 roughness 1/40 }
+  }
+}
+
+object
+{
+  cylinder { base <0,7.5,0> apex <0,8,0> radius 2.5 capped }
+  material
+  {
+    pattern { wood turbulence 0.6 }
+    finish { specular 0.9 diffuse 0.5 roughness 1/40 }
+  }
+}
+
+#define ab=1
+
+object
+{
+  lathe
+  {
+    vertex 3 8 [0,0,0,1,2,3,4,5,6,6,6]
+            <1.7, 0.5+(7*ab), 1>
+            <1.5, 0.5+(6*ab), 1>
+            <1.5, 0.5+(5*ab), 1>
+            <0.2, 0.5+(4*ab), 1>
+            <0.2, 0.5+(3*ab), 1>
+            <1.5, 0.5+(2*ab), 1>
+            <1.5, 0.5+ab, 1>
+            <1.7, 0.5, 1>
+    //tollerance 10
+  }
+  material
+  {
+    pattern { color <1,1,1,0.7> }
+    finish { specular 0.8 diffuse 0.2 roughness 1/60 }
+  }
+
+}
+
+#define ac=100*pi/180
+#define ad=220*pi/180
+#define ae=340*pi/180
+
+object
+{
+  cylinder { base <2.1*cos(ac),0.5, 2.1*sin(ac)> apex <2.1*cos(ac),7.5,2.1*sin(ac)> radius 0.2 capped }
+  material
+  {
+    pattern { wood turbulence 0.6 }
+    finish { specular 0.9 diffuse 0.5 roughness 1/40 }
+  }
+}
+
+object
+{
+  cylinder { base <2.1*cos(ad),0.5,2.1*sin(ad)> apex <2.1*cos(ad),7.5,2.1*sin(ad)> radius 0.2 capped }
+  material
+  {
+    pattern { wood turbulence 0.6 }
+    finish { specular 0.9 diffuse 0.5 roughness 1/40 }
+  }
+}
+
+object
+{
+  cylinder { base <2.1*cos(ae),0.5,2.1*sin(ae)> apex <2.1*cos(ae),7.5,2.1*sin(ae)> radius 0.2 capped }
+  material
+  {
+    pattern { wood turbulence 0.6 }
+    finish { specular 0.9 diffuse 0.5 roughness 1/40 }
+  }
+}
+
+object
+{
+  torus { radii 0.2 2.5 rotate <90,0,0> translate <0,7.8,0> }
+  material
+  {
+    pattern { wood turbulence 0.6 }
+    finish { specular 0.9 diffuse 0.5 roughness 1/40 }
+  }
+}
+
+object
+{
+  torus { radii 0.2 2.5 rotate <90,0,0> translate <0,0.2,0> }
+  material
+  {
+    pattern { wood turbulence 0.6 }
+    finish { specular 0.9 diffuse 0.5 roughness 1/40 }
+  }
+}
+
+
+difference
+{
+  box { edges <4,1,4> translate <0,0.5,0> }
+  cylinder { base <0,1,-2.5> apex <0,1,2.5> radius 0.3 capped }
+  cylinder { base <-2.5,1,0> apex <2.5,1,0> radius 0.3 capped  }
+  sphere { radius 1.875 translate <0,1.875+0.25,0>  }
+
+  material
+  {
+    pattern { granite scale <2,2,2> }
+    finish { specular 0.9 diffuse 0.5 roughness 1/50 }
+  }
+  rotate <0,30,0>
+  translate <-7.5,0,-2>
+}
+
+object
+{
+  cylinder { base <0,1,0> apex <2.5,1,0> radius 0.2 capped }
+  material
+  {
+    pattern
+    {
+      gradient x
+      color_map
+      {
+        [0.8 <1,1,1> ]
+        [0.8 <1,0.7,0> ]
+      }
+    }
+    finish { specular .1 diffuse .8 roughness 1/50 }
+    scale <2.5,1,1>
+  }
+  rotate <-15,30,0>
+  translate <-7.5,0,-2>
+}

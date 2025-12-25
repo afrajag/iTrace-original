@@ -1,0 +1,16 @@
+#define Dull = finish { specular <0.5,0.5,0.5> roughness 0.15 blinn }
+
+#define Shiny = finish { specular <1,1,1> roughness 0.001 blinn }
+
+#define Phong_Dull = finish { specular <0.5,0.5,0.5> roughness 1 }
+
+#define Phong_Shiny = finish { specular <1,1,1> roughness  0.005 }
+
+#define Glossy = finish { specular <1,1,1> roughness 0.0001 reflect 0.13 blinn }
+
+#define Phong_Glossy = finish { specular <1,1,1> roughness 0.00333 reflect 0.13 }
+
+#define Luminous = finish { ambient 1  diffuse <0,0,0> }
+
+#define Mirror = finish { ambient 0  diffuse <0,0,0> reflect 1}
+
